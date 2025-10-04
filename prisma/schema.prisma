@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URL")
+}
+
+model User {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  email     String   @unique
+  firstname String?
+  lastname  String?
+  password  String
+  createdAt DateTime @default(now())
+  favorites Favorite[]
+}
+
+model Car {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  model        String
+ tip           String
+  yil          Int      // yıl olarak Int tercih edebilirsin
+  km           Float
+  sanzumantipi String
+  gunlukucret  Float
+  resim        String[]
+  createdAt    DateTime @default(now()) // ekleme tarihi için
+  updatedAt    DateTime @updatedAt     // güncelleme tarihi için
+  favorites    Favorite[]
+}
+
+model Favorite  {
+  id        String   @id @map("_id") @default(auto()) @db.ObjectId
+  userId    String   @db.ObjectId
+  carId     String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  car       Car      @relation(fields: [carId], references: [id])
+  createdAt DateTime @default(now())
+  @@unique([userId, carId])
+}
+

@@ -1,0 +1,61 @@
+const CarSlider = [
+    {
+        href:"/cars/car1.png",
+        name:"BMW",
+        sanzıman:"Otomatik",
+        size:"5",
+        type:"Sedan"
+    },
+    {
+        href:"/cars/car2.png",
+        name:"Audi",
+         sanzıman:"Manuel",
+        size:"5",
+        type:"Sedan"
+    },
+    {
+        href:"/cars/car3.png",
+        name:"Wolswagen",
+         sanzıman:"Otomatik",
+        size:"6",
+        type:"SUV"
+    
+
+    },
+    {
+        href:"/cars/car4.png",
+        name:"Hyundai",
+         sanzıman:"Otomatik",
+        size:"5",
+        type:"Sedan"
+    },
+    {
+        href:"/cars/car5.png",
+        name:"Cupra",
+         sanzıman:"Manuel",
+        size:"5",
+        type:"SUV"
+    },
+    {
+        href:"/cars/car6.png",
+        name:"Honda",
+         sanzıman:"Otomatik",
+        size:"5",
+        type:"SUV"
+    },
+    {
+        href:"/cars/car7.png",
+        name:"Mercedes",
+         sanzıman:"Manuel",
+        size:"5",
+        type:"Sedan"
+    },
+    {
+        href:"/cars/car8.png",
+         name:"Audi",
+          sanzıman:"Otomatik",
+        size:"5",
+        type:"Sedan"
+    },
+]
+export default CarSlider
